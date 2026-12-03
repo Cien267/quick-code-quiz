@@ -1,0 +1,1 @@
+- Keep quiz content flat in `public/questions.json` and filtering client-side in pure helpers; this preserves the project's no-backend, no-CRUD scope.

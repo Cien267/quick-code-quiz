@@ -3,344 +3,564 @@
     "id": "q1",
     "question": "Explain how Vue 3 reactivity system works (track/trigger, effect, scheduler).",
     "answer": "Vue 3 uses Proxy to intercept get/set operations. When a reactive property is accessed, it calls track() to collect dependencies. When it is mutated, trigger() notifies effects. Effects are scheduled and batched via a job queue to avoid redundant re-renders.",
-    "tags": ["vue", "reactivity", "internals"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity",
+      "internals"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q2",
     "question": "Describe the rendering pipeline in Vue from state change to DOM update.",
     "answer": "When reactive state changes, Vue triggers a component's render effect. It generates a new Virtual DOM, diffs it with the previous one, and applies minimal patches to the real DOM. Updates are batched asynchronously for performance.",
-    "tags": ["vue", "rendering", "virtual-dom"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "rendering",
+      "virtual-dom"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q3",
     "question": "What is the difference between watch and watchEffect in Vue 3?",
     "answer": "watch tracks specific sources and provides old/new values with lazy execution. watchEffect automatically tracks dependencies and runs immediately. watch offers more control, while watchEffect is simpler but less explicit.",
-    "tags": ["vue", "reactivity", "side-effects"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "reactivity",
+      "side-effects"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q4",
     "question": "How would you debug and optimize a slow Vue application?",
     "answer": "Use Vue Devtools and browser profiler to identify bottlenecks. Optimize by reducing unnecessary re-renders, splitting components, using v-memo, lazy loading, and debouncing user input. Focus on minimizing DOM updates and reactive dependencies.",
-    "tags": ["vue", "performance"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q5",
     "question": "When would you use Pinia vs composables for state management?",
     "answer": "Use Pinia for global, shared state across the app. Use composables for reusable logic that does not require global state. Avoid overusing global state to keep the app maintainable.",
-    "tags": ["vue", "state-management"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "state-management"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q6",
     "question": "How do you design scalable component architecture in Vue?",
     "answer": "Separate components into smart (container) and dumb (presentational) components. Use props and emits for communication, and composables for shared logic. Avoid tight coupling by keeping components focused and reusable.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q7",
     "question": "How does Vue SSR work and what is hydration?",
     "answer": "Vue SSR renders components on the server into HTML, which is sent to the client. Hydration attaches event listeners and makes the static HTML interactive. Issues can arise if server and client output do not match.",
-    "tags": ["vue", "ssr"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "ssr"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q8",
     "question": "How do you handle race conditions in Vue (e.g., multiple API calls)?",
     "answer": "Use techniques like AbortController to cancel outdated requests, or track the latest request and ignore older responses. Cleanup logic in watch or watchEffect helps prevent stale updates.",
-    "tags": ["vue", "async"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "async"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q9",
     "question": "What is your testing strategy for a Vue application?",
     "answer": "Use unit tests for components and composables (Vue Test Utils), integration tests for feature flows, and end-to-end tests (Cypress/Playwright). Mock APIs and focus on behavior rather than implementation details.",
-    "tags": ["vue", "testing"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "testing"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q10",
     "question": "What are common pitfalls in Vue 3 reactivity?",
     "answer": "Common pitfalls include losing reactivity when destructuring reactive objects, confusion between ref and reactive, unintended infinite loops in watch, and stale closures in async logic.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q11",
     "question": "What is the difference between Options API and Composition API in Vue?",
     "answer": "Options API organizes code by type (data, methods, computed), while Composition API organizes by logic using functions. Composition API improves reusability, scalability, and TypeScript support.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "easy"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "easy",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q12",
     "question": "What is the difference between ref and reactive in Vue 3?",
     "answer": "ref is used for primitive values or single reactive references and requires .value, while reactive is used for objects and arrays and allows direct property access. ref is more flexible, while reactive is better for grouped state.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q13",
     "question": "What is <script setup> in Vue 3 and its advantages?",
     "answer": "<script setup> is a compile-time syntax sugar over setup() that reduces boilerplate. It eliminates the need for return statements and improves readability, performance, and TypeScript support.",
-    "tags": ["vue", "composition-api"],
-    "difficulty": "easy"
+    "tags": [
+      "vue",
+      "composition-api"
+    ],
+    "difficulty": "easy",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q14",
     "question": "If you manipulate the real DOM manually, will Vue update the Virtual DOM accordingly?",
     "answer": "No. Vue treats the reactive state as the source of truth. Manual DOM changes are not tracked and will be overwritten during the next render cycle.",
-    "tags": ["vue", "virtual-dom"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "virtual-dom"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q15",
     "question": "How do you share logic between components in Vue (Mixins vs Composables)?",
     "answer": "Vue 2 uses Mixins, which can cause naming conflicts and implicit dependencies. Vue 3 uses composables, which are explicit, reusable functions that provide better maintainability and scalability.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q16",
     "question": "How do you optimize performance in Vue applications?",
     "answer": "Optimize by reducing unnecessary re-renders, using keep-alive, lazy loading components, v-once, v-memo, proper keys in v-for, splitting components, and using computed instead of watch when possible.",
-    "tags": ["vue", "performance"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "performance"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q17",
     "question": "What is the difference between Vue 2 and Vue 3 reactivity systems?",
     "answer": "Vue 2 uses Object.defineProperty which has limitations with adding/removing properties and arrays. Vue 3 uses Proxy, which can intercept all operations, making reactivity more complete and efficient.",
-    "tags": ["vue", "reactivity", "internals"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity",
+      "internals"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q18",
     "question": "What is Pinia and how does it compare to Vuex?",
     "answer": "Pinia is the official state management library for Vue 3. It is simpler than Vuex, removes the need for mutations, has better TypeScript support, and provides a more intuitive API.",
-    "tags": ["vue", "state-management"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "state-management"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q19",
     "question": "How do you migrate a Vue 2 application to Vue 3?",
     "answer": "Use the compatibility build to run Vue 2 code in Vue 3, fix deprecation warnings, update dependencies, and gradually refactor to Composition API. Key challenges include removed APIs and third-party library compatibility.",
-    "tags": ["vue", "migration"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "migration"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q20",
     "question": "How do you handle side effects in Vue 3 Composition API?",
     "answer": "Use lifecycle hooks like onMounted and onBeforeUnmount for component-based effects, and watch or watchEffect for reactive effects. Always clean up side effects to avoid memory leaks.",
-    "tags": ["vue", "reactivity", "side-effects"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "reactivity",
+      "side-effects"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q21",
     "question": "How does tree-shaking work in Vue 3?",
     "answer": "Vue 3 uses ES module named exports, allowing bundlers to include only the APIs that are used. This reduces bundle size compared to Vue 2's monolithic API structure.",
-    "tags": ["vue", "performance", "build"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance",
+      "build"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q22",
     "question": "How does nextTick work in Vue?",
     "answer": "nextTick allows code to run after Vue has finished updating the DOM asynchronously. Vue batches DOM updates, and nextTick ensures access to the updated DOM.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q23",
     "question": "How have you optimized a slow Vue component in a real project?",
     "answer": "Identify bottlenecks using profiling tools, then reduce unnecessary re-renders by splitting components, optimizing v-for with keys, using memoization, and debouncing inputs. This improves rendering performance and responsiveness.",
-    "tags": ["vue", "performance", "real-world"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance",
+      "real-world"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q24",
     "question": "How do you handle global error handling in Vue?",
     "answer": "Use app.config.errorHandler for global errors, try/catch for local logic, and centralized API error handling with interceptors. Log errors to monitoring tools and provide user-friendly feedback.",
-    "tags": ["vue", "error-handling"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "error-handling"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q25",
     "question": "How does Vue's scheduler work internally and how does it batch updates?",
     "answer": "Vue queues reactive effects and deduplicates them using a job queue. Updates are flushed asynchronously in microtasks, ensuring multiple state changes result in a single render cycle.",
-    "tags": ["vue", "internals", "scheduler"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "internals",
+      "scheduler"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q26",
     "question": "What problems can arise from improper use of watch and how do you avoid them?",
     "answer": "Improper use of watch can cause infinite loops, redundant API calls, and performance issues. Avoid this by controlling dependencies, using immediate/flush options carefully, and cleaning up side effects.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q27",
     "question": "How do you design a composable that is both reusable and avoids shared state bugs?",
     "answer": "Ensure composables return fresh state unless explicitly intended to share. Use factory functions, avoid global mutable state, and document whether the composable is singleton or instance-based.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q28",
     "question": "What are the trade-offs between using provide/inject vs props/emits?",
     "answer": "provide/inject avoids prop drilling and is useful for deep trees, but it reduces explicitness and makes debugging harder. props/emits are more explicit and maintainable but can become verbose in large hierarchies.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q29",
     "question": "How do you prevent unnecessary re-renders in large Vue applications?",
     "answer": "Use fine-grained reactivity (ref over reactive), split components, apply v-memo or v-once, and ensure computed properties are used instead of methods for derived state.",
-    "tags": ["vue", "performance"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q30",
     "question": "How does Vue handle async components and what are the performance implications?",
     "answer": "Vue loads async components via dynamic import and can wrap them in Suspense. This reduces initial bundle size but introduces loading states and potential hydration issues in SSR.",
-    "tags": ["vue", "performance", "async"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance",
+      "async"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q31",
     "question": "What causes hydration mismatch in SSR and how do you debug it?",
     "answer": "Mismatch occurs when server-rendered HTML differs from client output due to non-deterministic data, async timing, or browser-specific logic. Debug by ensuring deterministic rendering and consistent data.",
-    "tags": ["vue", "ssr"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "ssr"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q32",
     "question": "How do you structure a Vue project for long-term scalability?",
     "answer": "Organize by domain or feature, separate UI and business logic, use composables for reuse, limit global state, and enforce consistent patterns across the codebase.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q33",
     "question": "What are common memory leak sources in Vue applications?",
     "answer": "Uncleaned event listeners, timers, watchers, and external library instances can cause leaks. Always clean up in onBeforeUnmount or via onCleanup in watch/watchEffect.",
-    "tags": ["vue", "performance"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q34",
     "question": "How do you handle complex forms and validation in large Vue applications?",
     "answer": "Use composables or libraries to manage form state, validation, and errors. Keep logic separated from UI and ensure performance with debounced validation and minimal reactivity.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q35",
     "question": "What are the risks of overusing reactive and how do you control reactivity scope?",
     "answer": "Overusing reactive can lead to unnecessary dependency tracking and performance issues. Use ref for fine-grained control and avoid making large objects deeply reactive unless needed.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q36",
     "question": "How do you debug a Vue app where state updates but UI does not reflect changes?",
     "answer": "Check if reactivity is broken (e.g., destructuring reactive objects), ensure correct usage of ref/reactive, verify component re-rendering, and inspect dependencies using Vue Devtools.",
-    "tags": ["vue", "debugging"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "debugging"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q37",
     "question": "How do you design a caching strategy for API data in Vue?",
     "answer": "Use composables or state management to cache responses, implement stale-while-revalidate strategies, and avoid redundant requests by sharing cached data across components.",
-    "tags": ["vue", "architecture", "performance"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "architecture",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q38",
     "question": "How do you handle permissions and role-based UI rendering in Vue?",
     "answer": "Centralize permission logic in composables or store, use directives or helper functions, and ensure UI and route-level guards enforce access control consistently.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "medium"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "medium",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q39",
     "question": "What strategies do you use to avoid tight coupling between components?",
     "answer": "Use props/emits for communication, composables for shared logic, and avoid direct component references. Apply dependency inversion and keep components focused.",
-    "tags": ["vue", "architecture"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "architecture"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q40",
     "question": "How do you evaluate whether a performance issue is caused by Vue or by business logic?",
     "answer": "Profile the app using Devtools and browser tools, isolate reactivity updates, and measure render times. If logic-heavy computations dominate, it's likely business logic rather than Vue.",
-    "tags": ["vue", "performance"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q41",
     "question": "How does Vue's scheduler work internally and how does it batch updates?",
     "answer": "Vue queues reactive effects and deduplicates them using a job queue. Updates are flushed asynchronously in microtasks, ensuring multiple state changes result in a single render cycle.",
-    "tags": ["vue", "internals", "scheduler"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "internals",
+      "scheduler"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q42",
     "question": "What problems can arise from improper use of watch and how do you avoid them?",
     "answer": "Improper use of watch can cause infinite loops, redundant API calls, and performance issues. Avoid this by controlling dependencies, using immediate and flush options carefully, and cleaning up side effects.",
-    "tags": ["vue", "reactivity"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q43",
     "question": "How would you design frontend architecture for a multi-tenant SaaS application using Vue?",
     "answer": "Separate tenant-specific configuration from core logic, support feature flags, isolate permissions and branding, and ensure scalability through modular architecture and shared infrastructure.",
-    "tags": ["vue", "architecture", "saas"],
-    "difficulty": "expert"
+    "tags": [
+      "vue",
+      "architecture",
+      "saas"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q44",
     "question": "How do you measure and improve bundle size in a Vue application?",
     "answer": "Use bundle analyzers to identify large dependencies, apply tree-shaking, lazy loading, code splitting, and remove unused libraries. Measure before and after changes to validate impact.",
-    "tags": ["vue", "performance", "build"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "performance",
+      "build"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q45",
     "question": "How would you build a plugin system in Vue so that new features can be added without modifying the core application?",
     "answer": "Design the application around extension points rather than feature-specific code. Use app.use() for plugin registration, provide/inject for dependency injection, dynamic routing, async components, and a well-defined plugin API. Plugins should be loosely coupled, independently testable, and able to register routes, stores, directives, and services without affecting the core application.",
-    "tags": ["vue", "architecture", "plugin-system", "enterprise"],
-    "difficulty": "expert"
+    "tags": [
+      "vue",
+      "architecture",
+      "plugin-system",
+      "enterprise"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q46",
     "question": "Imagine a Vue page contains over 10,000 reactive components and users report poor performance. How would you systematically investigate and optimize the application?",
     "answer": "Start by profiling with Vue Devtools and the browser Performance panel to identify rendering bottlenecks. Measure component render frequency, dependency tracking, and expensive computations. Apply virtualization for large lists, split oversized components, reduce unnecessary reactive dependencies, replace deep watchers with computed values where appropriate, lazy-load heavy modules, memoize stable subtrees using v-memo, and verify improvements with measurable performance metrics before and after each optimization.",
-    "tags": ["vue", "performance", "debugging", "architecture", "enterprise"],
-    "difficulty": "expert"
+    "tags": [
+      "vue",
+      "performance",
+      "debugging",
+      "architecture",
+      "enterprise"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q47",
     "question": "How do you manage side effects and lifecycle logic inside complex composables without causing memory leaks or unexpected behavior?",
     "answer": "Composables should clearly define their lifecycle ownership. Effects created synchronously inside a component's setup scope are automatically disposed when the component unmounts, but external resources such as event listeners, timers, subscriptions, and manually created effects should have explicit cleanup. Use onScopeDispose or watcher cleanup callbacks to encapsulate cleanup logic inside the composable rather than forcing every consumer to manage it.",
-    "tags": ["vue", "composables", "lifecycle", "reactivity"],
-    "difficulty": "expert"
+    "tags": [
+      "vue",
+      "composables",
+      "lifecycle",
+      "reactivity"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q48",
     "question": "A Pinia store has become very large and is used by dozens of components.  How would you refactor it without breaking the application?",
     "answer": "First identify distinct domains and separate server state, UI state, and business logic. Split the store by domain rather than arbitrarily by file size, move reusable business logic into composables or services, and keep the store focused on shared state and state transitions. Migrate incrementally while preserving stable public APIs, adding tests around critical behavior to prevent regressions.",
-    "tags": ["vue", "pinia", "architecture", "refactoring"],
-    "difficulty": "expert"
+    "tags": [
+      "vue",
+      "pinia",
+      "architecture",
+      "refactoring"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q49",
     "question": "What are the differences between computed, methods, and watch in Vue, and how would you choose between them in a complex component?",
     "answer": "Computed is used for derived state and caches its result until its reactive dependencies change. Methods execute whenever they are called and are appropriate for imperative operations or event handlers. Watch is intended for side effects that should happen when specific reactive state changes, such as API calls, persistence, or integration with external systems. In general, use computed for derived values, methods for actions, and watch for side effects.",
-    "tags": ["vue", "reactivity", "computed", "watch"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "reactivity",
+      "computed",
+      "watch"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q50",
@@ -353,7 +573,8 @@
       "provide-inject",
       "pinia"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q51",
@@ -368,7 +589,8 @@
       "block-tree",
       "performance"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q52",
@@ -382,7 +604,8 @@
       "lifecycle",
       "memory-leak"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q53",
@@ -396,7 +619,8 @@
       "abort-controller",
       "api"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q54",
@@ -410,7 +634,8 @@
       "next-tick",
       "performance"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q55",
@@ -425,7 +650,8 @@
       "security",
       "hydration"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q56",
@@ -439,7 +665,8 @@
       "performance",
       "immutable-state"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q57",
@@ -454,7 +681,8 @@
       "composables",
       "api-design"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q58",
@@ -468,7 +696,8 @@
       "v-model",
       "side-effects"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q59",
@@ -483,7 +712,8 @@
       "trigger",
       "composables"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q60",
@@ -498,14 +728,23 @@
       "reactive-effect",
       "scheduler"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q61",
     "question": "Trong Vue 3, khi sử dụng v-for kết hợp với v-if trên cùng một element, Vue xử lý hai directive này theo thứ tự nào? Tại sao cách viết này có thể gây lỗi logic và bạn sẽ refactor như thế nào?",
     "answer": "Trong Vue 3, v-if có độ ưu tiên cao hơn v-for khi cả hai được đặt trên cùng một element. Điều này có nghĩa là biểu thức của v-if không thể truy cập biến alias được khai báo bởi v-for, vì alias chưa tồn tại trong scope của v-if. Đây là điểm khác biệt so với Vue 2, nơi v-for có độ ưu tiên cao hơn v-if. Ngoài ra, việc kết hợp hai directive trên cùng element thường khiến logic khó đọc và có thể lặp lại quá trình kiểm tra điều kiện trên từng phần tử. Cách refactor được khuyến nghị là dùng computed để lọc danh sách trước khi render, sau đó chỉ sử dụng v-for trên danh sách đã xử lý. Ví dụ, thay vì viết v-for và v-if cùng một element, có thể tạo computed activeUsers từ users rồi render bằng v-for. Nếu điều kiện cần áp dụng cho toàn bộ danh sách, có thể đặt v-if trên một wrapper chứa element sử dụng v-for. Cách tiếp cận này giúp tách biệt logic lọc dữ liệu khỏi template, dễ kiểm thử và tránh các lỗi scope không mong muốn.",
-    "tags": ["vue", "template", "v-for", "v-if", "rendering", "best-practices"],
-    "difficulty": "hard"
+    "tags": [
+      "vue",
+      "template",
+      "v-for",
+      "v-if",
+      "rendering",
+      "best-practices"
+    ],
+    "difficulty": "hard",
+    "category": "Frontend & frameworks"
   },
   {
     "id": "q62",
@@ -519,27 +758,546 @@
       "diffing",
       "rendering"
     ],
-    "difficulty": "expert"
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
   },
   {
-  "id": "q63",
-  "question": "Trong Vue 3, Teleport hoạt động như thế nào trong rendering pipeline? Nó ảnh hưởng ra sao đến component hierarchy, DOM hierarchy, event handling và lifecycle? Những trường hợp nào nên và không nên sử dụng Teleport?",
-  "answer": "Teleport cho phép render một phần DOM của component đến một vị trí khác trong DOM tree thông qua thuộc tính to, nhưng vẫn giữ nguyên vị trí của component đó trong Vue component hierarchy. Vì vậy, component được Teleport vẫn giữ quan hệ parent-child trong Vue, vẫn nhận props, emit events, inject dependencies và tuân theo lifecycle như bình thường. Tuy nhiên, DOM hierarchy thực tế khác với component hierarchy: phần tử được chuyển đến target bên ngoài vị trí ban đầu trong DOM. Điều này đặc biệt hữu ích khi xây dựng modal, dialog, tooltip, dropdown hoặc notification cần tránh các vấn đề về stacking context, overflow và z-index của container cha. Event bubbling của native DOM vẫn tuân theo DOM hierarchy mới, trong khi component events của Vue vẫn hoạt động theo component hierarchy. Teleport cũng hỗ trợ disabled để tạm thời render nội dung tại vị trí ban đầu và defer để trì hoãn việc resolve target trong các trường hợp phù hợp. Khi sử dụng SSR, cần đảm bảo target tồn tại và xử lý nội dung Teleport trong quá trình render/hydration đúng cách. Không nên lạm dụng Teleport để thay thế kiến trúc component hợp lý hoặc di chuyển nội dung chỉ vì muốn tránh xử lý CSS. Cần cân nhắc accessibility, focus management, keyboard interaction và cleanup khi xây dựng các UI như modal.",
-  "tags": ["vue", "teleport", "rendering", "dom", "component-hierarchy", "ssr", "accessibility"],
-  "difficulty": "expert"
-},
+    "id": "q63",
+    "question": "Trong Vue 3, Teleport hoạt động như thế nào trong rendering pipeline? Nó ảnh hưởng ra sao đến component hierarchy, DOM hierarchy, event handling và lifecycle? Những trường hợp nào nên và không nên sử dụng Teleport?",
+    "answer": "Teleport cho phép render một phần DOM của component đến một vị trí khác trong DOM tree thông qua thuộc tính to, nhưng vẫn giữ nguyên vị trí của component đó trong Vue component hierarchy. Vì vậy, component được Teleport vẫn giữ quan hệ parent-child trong Vue, vẫn nhận props, emit events, inject dependencies và tuân theo lifecycle như bình thường. Tuy nhiên, DOM hierarchy thực tế khác với component hierarchy: phần tử được chuyển đến target bên ngoài vị trí ban đầu trong DOM. Điều này đặc biệt hữu ích khi xây dựng modal, dialog, tooltip, dropdown hoặc notification cần tránh các vấn đề về stacking context, overflow và z-index của container cha. Event bubbling của native DOM vẫn tuân theo DOM hierarchy mới, trong khi component events của Vue vẫn hoạt động theo component hierarchy. Teleport cũng hỗ trợ disabled để tạm thời render nội dung tại vị trí ban đầu và defer để trì hoãn việc resolve target trong các trường hợp phù hợp. Khi sử dụng SSR, cần đảm bảo target tồn tại và xử lý nội dung Teleport trong quá trình render/hydration đúng cách. Không nên lạm dụng Teleport để thay thế kiến trúc component hợp lý hoặc di chuyển nội dung chỉ vì muốn tránh xử lý CSS. Cần cân nhắc accessibility, focus management, keyboard interaction và cleanup khi xây dựng các UI như modal.",
+    "tags": [
+      "vue",
+      "teleport",
+      "rendering",
+      "dom",
+      "component-hierarchy",
+      "ssr",
+      "accessibility"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
+  },
   {
-  "id": "q64",
-  "question": "Trong Vue 3, Suspense hoạt động như thế nào khi component tree chứa async setup() hoặc async components? Những giới hạn và rủi ro cần cân nhắc khi sử dụng Suspense trong ứng dụng production?",
-  "answer": "Suspense là cơ chế điều phối rendering khi component tree có các dependency bất đồng bộ, chẳng hạn component sử dụng async setup() hoặc async component được cấu hình với suspensible. Nó cho phép khai báo hai trạng thái nội dung: default chứa cây component chính và fallback hiển thị trong thời gian các async dependencies chưa hoàn thành. Khi render, Suspense theo dõi các dependency bất đồng bộ trong subtree; khi tất cả hoàn tất, nó hiển thị nội dung chính. Nếu có dependency mới trong quá trình cập nhật, Suspense có thể chuyển sang trạng thái chờ tùy theo điều kiện cập nhật và timeout được cấu hình. Suspense không thay thế việc xử lý lỗi: cần thiết kế error handling riêng cho các request thất bại hoặc async setup bị reject. Cũng cần phân biệt Suspense với loading state thông thường: Suspense điều phối async dependencies trong component tree, không tự động quản lý mọi API call được khởi tạo bên trong onMounted hoặc watch. Trong production, cần cân nhắc UX của fallback, timeout, nested Suspense, xử lý lỗi và hành vi khi cập nhật dữ liệu liên tục. Ngoài ra, Suspense vẫn được Vue 3 đánh dấu là experimental, vì vậy cần kiểm tra trạng thái hỗ trợ và hành vi của phiên bản Vue đang sử dụng trước khi phụ thuộc vào nó trong kiến trúc cốt lõi.",
-  "tags": ["vue", "suspense", "async-components", "async-setup", "rendering", "error-handling"],
-  "difficulty": "expert"
-},
+    "id": "q64",
+    "question": "Trong Vue 3, Suspense hoạt động như thế nào khi component tree chứa async setup() hoặc async components? Những giới hạn và rủi ro cần cân nhắc khi sử dụng Suspense trong ứng dụng production?",
+    "answer": "Suspense là cơ chế điều phối rendering khi component tree có các dependency bất đồng bộ, chẳng hạn component sử dụng async setup() hoặc async component được cấu hình với suspensible. Nó cho phép khai báo hai trạng thái nội dung: default chứa cây component chính và fallback hiển thị trong thời gian các async dependencies chưa hoàn thành. Khi render, Suspense theo dõi các dependency bất đồng bộ trong subtree; khi tất cả hoàn tất, nó hiển thị nội dung chính. Nếu có dependency mới trong quá trình cập nhật, Suspense có thể chuyển sang trạng thái chờ tùy theo điều kiện cập nhật và timeout được cấu hình. Suspense không thay thế việc xử lý lỗi: cần thiết kế error handling riêng cho các request thất bại hoặc async setup bị reject. Cũng cần phân biệt Suspense với loading state thông thường: Suspense điều phối async dependencies trong component tree, không tự động quản lý mọi API call được khởi tạo bên trong onMounted hoặc watch. Trong production, cần cân nhắc UX của fallback, timeout, nested Suspense, xử lý lỗi và hành vi khi cập nhật dữ liệu liên tục. Ngoài ra, Suspense vẫn được Vue 3 đánh dấu là experimental, vì vậy cần kiểm tra trạng thái hỗ trợ và hành vi của phiên bản Vue đang sử dụng trước khi phụ thuộc vào nó trong kiến trúc cốt lõi.",
+    "tags": [
+      "vue",
+      "suspense",
+      "async-components",
+      "async-setup",
+      "rendering",
+      "error-handling"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
+  },
   {
-  "id": "q65",
-  "question": "Trong Vue 3, sự khác biệt giữa KeepAlive và việc cache component instance thủ công là gì? Hãy phân tích cơ chế activated/deactivated, lifecycle, cache eviction và những vấn đề cần xử lý khi quản lý nhiều component được cache.",
-  "answer": "KeepAlive là built-in component của Vue giúp cache component instances thay vì unmount chúng khi chuyển đổi component. Khi một component bị loại khỏi vị trí hiển thị nhưng vẫn nằm trong phạm vi cache của KeepAlive, Vue sẽ deactive instance đó thay vì destroy hoàn toàn. Khi component được hiển thị lại, Vue có thể reuse instance và kích hoạt lại thông qua onActivated/onDeactivated. Các lifecycle hooks này bổ sung cho lifecycle thông thường: component vẫn trải qua mounted khi được tạo lần đầu, nhưng không trải qua unmounted mỗi lần bị ẩn khỏi KeepAlive. KeepAlive hỗ trợ include và exclude để kiểm soát component nào được cache, cùng max để giới hạn số lượng instance. Khi vượt quá max, cache sử dụng cơ chế LRU để loại bỏ instance ít được sử dụng gần đây nhất; instance bị loại khỏi cache sẽ được unmount. So với cache thủ công, KeepAlive tích hợp trực tiếp với renderer và quản lý việc di chuyển, tái sử dụng VNode/component instance, trong khi cache tự triển khai phải tự xử lý identity, lifecycle và cleanup. Khi sử dụng, cần chú ý dữ liệu có thể đã lỗi thời trong thời gian component deactivated, các watcher hoặc timer vẫn có thể tiếp tục chạy nếu không chủ động tạm dừng, và trạng thái form hoặc dữ liệu nhạy cảm có thể được giữ lại ngoài dự kiến. Vì vậy, nên dùng onActivated/onDeactivated để đồng bộ dữ liệu, quản lý tài nguyên và quyết định khi nào cần refresh hoặc cleanup.",
-  "tags": ["vue", "keep-alive", "component-lifecycle", "caching", "performance", "memory-management"],
-  "difficulty": "expert"
-}
+    "id": "q65",
+    "question": "Trong Vue 3, sự khác biệt giữa KeepAlive và việc cache component instance thủ công là gì? Hãy phân tích cơ chế activated/deactivated, lifecycle, cache eviction và những vấn đề cần xử lý khi quản lý nhiều component được cache.",
+    "answer": "KeepAlive là built-in component của Vue giúp cache component instances thay vì unmount chúng khi chuyển đổi component. Khi một component bị loại khỏi vị trí hiển thị nhưng vẫn nằm trong phạm vi cache của KeepAlive, Vue sẽ deactive instance đó thay vì destroy hoàn toàn. Khi component được hiển thị lại, Vue có thể reuse instance và kích hoạt lại thông qua onActivated/onDeactivated. Các lifecycle hooks này bổ sung cho lifecycle thông thường: component vẫn trải qua mounted khi được tạo lần đầu, nhưng không trải qua unmounted mỗi lần bị ẩn khỏi KeepAlive. KeepAlive hỗ trợ include và exclude để kiểm soát component nào được cache, cùng max để giới hạn số lượng instance. Khi vượt quá max, cache sử dụng cơ chế LRU để loại bỏ instance ít được sử dụng gần đây nhất; instance bị loại khỏi cache sẽ được unmount. So với cache thủ công, KeepAlive tích hợp trực tiếp với renderer và quản lý việc di chuyển, tái sử dụng VNode/component instance, trong khi cache tự triển khai phải tự xử lý identity, lifecycle và cleanup. Khi sử dụng, cần chú ý dữ liệu có thể đã lỗi thời trong thời gian component deactivated, các watcher hoặc timer vẫn có thể tiếp tục chạy nếu không chủ động tạm dừng, và trạng thái form hoặc dữ liệu nhạy cảm có thể được giữ lại ngoài dự kiến. Vì vậy, nên dùng onActivated/onDeactivated để đồng bộ dữ liệu, quản lý tài nguyên và quyết định khi nào cần refresh hoặc cleanup.",
+    "tags": [
+      "vue",
+      "keep-alive",
+      "component-lifecycle",
+      "caching",
+      "performance",
+      "memory-management"
+    ],
+    "difficulty": "expert",
+    "category": "Frontend & frameworks"
+  },
+  {
+    "id": "q66",
+    "category": "Programming languages",
+    "question": "How does the JavaScript event loop coordinate synchronous code, microtasks, and timer callbacks?",
+    "answer": "Synchronous code runs on the current call stack. After the stack clears, the runtime drains the microtask queue (such as Promise callbacks) before selecting the next task from queues that include timers and I/O. Rendering opportunities occur between tasks, so a long task or an endless stream of microtasks can delay the interface.",
+    "tags": [
+      "javascript",
+      "event-loop",
+      "async"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q67",
+    "category": "Programming languages",
+    "question": "In TypeScript, when should you use unknown instead of any?",
+    "answer": "Use unknown for values whose type is not yet known, such as parsed external data. It accepts any value but requires narrowing or validation before operations are allowed. any disables those checks and can let mistakes pass through compilation.",
+    "tags": [
+      "typescript",
+      "types",
+      "type-safety"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q68",
+    "category": "Programming languages",
+    "question": "How do Python generators differ from returning a complete list?",
+    "answer": "A generator yields values on demand and keeps its execution state between yields. It can process large or even unbounded sequences without storing every result in memory, while a list computes and holds all its values at once.",
+    "tags": [
+      "python",
+      "generators",
+      "memory"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q69",
+    "category": "Programming languages",
+    "question": "How do ownership and borrowing help Rust prevent memory-safety bugs?",
+    "answer": "Each value has one owner, and ownership moves or is borrowed under compile-time rules. At a time, Rust allows either multiple immutable references or one mutable reference, with lifetimes ensuring references do not outlive their data. This prevents many use-after-free and data-race errors without a runtime garbage collector.",
+    "tags": [
+      "rust",
+      "ownership",
+      "memory-safety"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q70",
+    "category": "Programming languages",
+    "question": "What problems do goroutines and channels solve in Go, and what can still go wrong?",
+    "answer": "Goroutines make concurrent tasks lightweight, while channels provide a way to pass values and coordinate work. Concurrency still needs careful design: goroutines can leak if nobody receives their results, shared data can race, and blocked sends or receives can deadlock. Use cancellation and synchronization where appropriate.",
+    "tags": [
+      "go",
+      "concurrency",
+      "channels"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q71",
+    "category": "Programming languages",
+    "question": "When would you choose a Java interface over an abstract class?",
+    "answer": "Use an interface to define a capability or contract that unrelated classes can implement, including multiple interfaces on one class. Use an abstract class when related classes need shared state or a common base implementation. Modern interfaces can include default methods, but they are not a replacement for every shared base class.",
+    "tags": [
+      "java",
+      "interfaces",
+      "object-oriented"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q72",
+    "category": "Programming languages",
+    "question": "What is the difference between value types and reference types in C#?",
+    "answer": "A value-type variable holds its value directly and assignment copies that value. A reference-type variable holds a reference to an object, so copying the reference can make two variables refer to the same object. The distinction affects mutation and identity; it is not simply a rule about stack versus heap allocation.",
+    "tags": [
+      "c-sharp",
+      "types",
+      "memory"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q73",
+    "category": "Programming languages",
+    "question": "What role does Composer play in a modern PHP project?",
+    "answer": "Composer manages PHP dependencies, resolves compatible versions, and generates autoloading rules. A project declares dependencies in composer.json and records a reproducible resolved set in composer.lock; deployments typically install from the lock file.",
+    "tags": [
+      "php",
+      "composer",
+      "dependencies"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q74",
+    "category": "Programming languages",
+    "question": "What makes a Ruby block useful, and how is it different from a method?",
+    "answer": "A block is a piece of code passed to a method for that method to invoke, often once per item or around a resource. It is not a named method on its own; procs and lambdas wrap callable blocks as values with their own argument and return behavior.",
+    "tags": [
+      "ruby",
+      "blocks",
+      "language-basics"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q75",
+    "category": "Programming languages",
+    "question": "How do Kotlin coroutines differ from creating one operating-system thread per task?",
+    "answer": "Coroutines are suspendable computations scheduled by coroutine dispatchers and can share a smaller pool of threads. Suspending at a cancellable suspension point frees a thread for other work. Coroutines still require structured scopes, cancellation handling, and care around blocking calls.",
+    "tags": [
+      "kotlin",
+      "coroutines",
+      "concurrency"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q76",
+    "category": "Programming languages",
+    "question": "How does Swift use optionals to represent values that may be missing?",
+    "answer": "An optional represents either a value or nil, making absence explicit in the type system. Code must unwrap it safely with techniques such as if let, guard let, optional chaining, or a deliberate default. Forced unwrapping is appropriate only when the invariant is genuinely guaranteed.",
+    "tags": [
+      "swift",
+      "optionals",
+      "type-safety"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q77",
+    "category": "Frontend & frameworks",
+    "question": "Why must React hooks be called in the same order on every render?",
+    "answer": "React associates each hook call with its position in a component render. Keeping calls at the top level and in a stable order lets React match each state or effect with the same hook on later renders. Conditional or looped calls can shift those positions and associate state with the wrong logic.",
+    "tags": [
+      "react",
+      "hooks",
+      "state"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q78",
+    "category": "Frontend & frameworks",
+    "question": "When is CSS Grid a better fit than Flexbox, and when is Flexbox a better fit?",
+    "answer": "Grid is designed for two-dimensional layouts where rows and columns are coordinated. Flexbox is designed for arranging items along one primary axis, with optional wrapping. They can be combined: use Grid for the overall page structure and Flexbox inside individual regions.",
+    "tags": [
+      "css",
+      "grid",
+      "flexbox"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q79",
+    "category": "Frontend & frameworks",
+    "question": "What makes a web interface usable with a screen reader and keyboard?",
+    "answer": "Use semantic HTML, labels for form controls, meaningful headings, accessible names for controls, and visible keyboard focus. Ensure every interaction works without a mouse and communicate state and errors programmatically. Test with keyboard navigation and assistive technology rather than relying only on visual inspection.",
+    "tags": [
+      "accessibility",
+      "html",
+      "inclusive-design"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q80",
+    "category": "Frontend & frameworks",
+    "question": "What is a key trade-off of a compiler-driven framework such as Svelte?",
+    "answer": "A compiler can analyze component code ahead of time and generate targeted updates, reducing some runtime work. The trade-off is that compilation and framework conventions become part of the development toolchain, and behavior still depends on the generated code, ecosystem, and application workload.",
+    "tags": [
+      "svelte",
+      "compiler",
+      "frontend"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q81",
+    "category": "Backend & APIs",
+    "question": "What does idempotency mean for an API operation, and why is it useful?",
+    "answer": "An operation is idempotent when repeating the same request has the same intended effect as performing it once. This is useful when clients retry after a timeout because they cannot tell whether the first attempt succeeded. For non-idempotent operations, an idempotency key can help prevent duplicate work.",
+    "tags": [
+      "api",
+      "http",
+      "reliability"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q82",
+    "category": "Backend & APIs",
+    "question": "What is the GraphQL N+1 query problem, and how can a service reduce it?",
+    "answer": "A resolver may fetch a list of records and then issue one additional query for each record, producing one query plus N related queries. Batching and caching related lookups within a request, often with a DataLoader-style utility, can combine those lookups and avoid repeated work.",
+    "tags": [
+      "graphql",
+      "api",
+      "performance"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q83",
+    "category": "Backend & APIs",
+    "question": "What should a Node.js server do with CPU-heavy work that would block its event loop?",
+    "answer": "The event loop handles JavaScript callbacks, so a long synchronous computation delays unrelated requests and timers. Move CPU-heavy work to worker threads or a separate service, break it into cooperative chunks when appropriate, and measure event-loop lag to confirm the bottleneck.",
+    "tags": [
+      "nodejs",
+      "event-loop",
+      "performance"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q84",
+    "category": "Backend & APIs",
+    "question": "How can an API communicate that a client has sent too many requests?",
+    "answer": "A server can return HTTP 429 Too Many Requests and include a Retry-After value when it can estimate when the client should retry. Rate limits should be applied consistently, documented, and designed around an appropriate identity such as a user or API key rather than only an easily shared network address.",
+    "tags": [
+      "api",
+      "http",
+      "reliability"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q85",
+    "category": "Databases & storage",
+    "question": "What do the ACID properties guarantee for a database transaction?",
+    "answer": "Atomicity makes a transaction all-or-nothing; consistency preserves defined constraints; isolation controls how concurrent transactions interact; durability keeps committed changes through failures. The exact isolation guarantees depend on the database and chosen isolation level.",
+    "tags": [
+      "databases",
+      "transactions",
+      "acid"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q86",
+    "category": "Databases & storage",
+    "question": "How does a database index speed up reads, and what does it cost?",
+    "answer": "An index stores an additional structure that helps the database find rows without scanning the entire table. It consumes storage and adds work to inserts, updates, and deletes because the index must stay synchronized. Indexes should be chosen from observed query patterns and verified with query plans.",
+    "tags": [
+      "databases",
+      "indexes",
+      "performance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q87",
+    "category": "Databases & storage",
+    "question": "What problem does database normalization address?",
+    "answer": "Normalization organizes related facts to reduce duplicated data and update anomalies. For example, storing a customer address in one customer record avoids having conflicting copies on every order. Some systems deliberately denormalize read-heavy data, but should do so with a clear consistency strategy.",
+    "tags": [
+      "databases",
+      "normalization",
+      "data-modeling"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q88",
+    "category": "Databases & storage",
+    "question": "What is the difference between a dirty read and a non-repeatable read?",
+    "answer": "A dirty read observes data another transaction has not committed. A non-repeatable read occurs when a row read twice in one transaction changes because another transaction committed an update between the reads. Supported behaviors depend on the database isolation level.",
+    "tags": [
+      "databases",
+      "transactions",
+      "isolation"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q89",
+    "category": "DevOps & cloud",
+    "question": "What is the difference between a Docker image and a container?",
+    "answer": "An image is an immutable template containing an application and its filesystem layers. A container is a running, isolated instance created from an image, with its own process and writable layer. Multiple containers can be created from the same image.",
+    "tags": [
+      "docker",
+      "containers",
+      "devops"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q90",
+    "category": "DevOps & cloud",
+    "question": "What is the purpose of a CI/CD pipeline?",
+    "answer": "Continuous integration automatically builds and tests changes so problems are found earlier. Continuous delivery or deployment automates preparing or releasing validated changes. A reliable pipeline gives fast feedback, repeatable steps, and clear controls around production changes.",
+    "tags": [
+      "ci-cd",
+      "testing",
+      "devops"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q91",
+    "category": "DevOps & cloud",
+    "question": "How does a content delivery network reduce latency for users?",
+    "answer": "A CDN serves cacheable content from locations closer to users, reducing round trips to the origin and absorbing some traffic spikes. Cache rules, invalidation, and origin behavior determine freshness. Personalized or sensitive responses need careful cache controls.",
+    "tags": [
+      "cdn",
+      "caching",
+      "cloud"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q92",
+    "category": "DevOps & cloud",
+    "question": "Why manage infrastructure with code instead of making every change manually?",
+    "answer": "Infrastructure as code makes configuration reviewable, repeatable, and easier to reproduce across environments. It supports change history and automated validation. Teams still need to manage secrets safely, review plans, and handle state and drift deliberately.",
+    "tags": [
+      "infrastructure-as-code",
+      "cloud",
+      "automation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q93",
+    "category": "Computer science",
+    "question": "Why is binary search O(log n), and what condition does it require?",
+    "answer": "Each comparison discards about half of the remaining candidates, so the number of steps grows logarithmically with the input size. The search space must be ordered or otherwise have a monotonic property that lets each comparison safely eliminate one half.",
+    "tags": [
+      "algorithms",
+      "complexity",
+      "search"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q94",
+    "category": "Computer science",
+    "question": "What happens when two keys in a hash table produce the same hash?",
+    "answer": "The keys collide. A hash table must resolve collisions, commonly with separate chaining or probing, and still compare keys for equality because equal hashes do not mean equal keys. A good hash function and resizing help keep operations efficient on average.",
+    "tags": [
+      "data-structures",
+      "hash-tables",
+      "algorithms"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q95",
+    "category": "Computer science",
+    "question": "What happens during a DNS lookup before a browser connects to a site?",
+    "answer": "The client or operating system first checks available caches. If no usable result exists, a resolver obtains the requested record through DNS infrastructure and returns an address or other record. The result is cached according to its time to live, after which the browser can attempt a network connection.",
+    "tags": [
+      "networking",
+      "dns",
+      "web"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q96",
+    "category": "Computer science",
+    "question": "When might an application choose TCP rather than UDP?",
+    "answer": "TCP provides an ordered, reliable byte stream with retransmission and congestion control, which suits many web and file-transfer protocols. UDP sends independent datagrams without those guarantees and can be useful when the application handles timing, loss, or retransmission itself, such as some real-time media and network protocols.",
+    "tags": [
+      "networking",
+      "tcp",
+      "udp"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q97",
+    "category": "Security",
+    "question": "What is cross-site scripting (XSS), and what are core ways to reduce its risk?",
+    "answer": "XSS occurs when untrusted content is interpreted as executable script in a user’s browser. Reduce risk by using context-aware output encoding, safe templating, and sanitization only when intentionally allowing markup. A restrictive Content Security Policy adds a defense layer but does not replace safe rendering.",
+    "tags": [
+      "security",
+      "web",
+      "xss",
+      "defense"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q98",
+    "category": "Security",
+    "question": "Why should passwords be stored with a password-hashing function rather than encrypted or stored as plain text?",
+    "answer": "A password-hashing function is designed to make guessing expensive and stores a one-way verifier rather than the original password. Use a unique salt and a purpose-built algorithm such as Argon2id, scrypt, or bcrypt with appropriate parameters. Encryption is reversible, and a fast general-purpose hash makes large-scale guessing easier.",
+    "tags": [
+      "security",
+      "passwords",
+      "cryptography"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q99",
+    "category": "Security",
+    "question": "How do parameterized database queries reduce SQL injection risk?",
+    "answer": "Parameterized queries keep the SQL structure separate from user-provided values, so the database treats those values as data rather than executable query syntax. Avoid building queries by concatenating untrusted input, and validate identifiers or sort directions separately because those often cannot be bound as ordinary values.",
+    "tags": [
+      "security",
+      "databases",
+      "defense"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q100",
+    "category": "Data & AI",
+    "question": "What is overfitting in machine learning, and how can a team detect it?",
+    "answer": "A model overfits when it learns patterns specific to its training data that do not generalize well. It may perform much better on training data than on a separate validation set. A representative holdout set, cross-validation, regularization, and simpler models can help reveal or reduce overfitting.",
+    "tags": [
+      "machine-learning",
+      "evaluation",
+      "data"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q101",
+    "category": "Data & AI",
+    "question": "When would precision matter more than recall, and when might recall matter more?",
+    "answer": "Precision asks what fraction of positive predictions are correct; recall asks what fraction of actual positives were found. Precision matters when false alarms are costly, while recall matters when missing a true case is costly. The right balance depends on the consequences of each error and the decision threshold.",
+    "tags": [
+      "machine-learning",
+      "metrics",
+      "statistics"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q102",
+    "category": "Data & AI",
+    "question": "What do text embeddings represent, and how are they used in semantic search?",
+    "answer": "An embedding maps text to a numeric vector intended to capture useful semantic relationships. A search system can compare a query vector with document vectors using a similarity measure and retrieve nearby items. Quality depends on the embedding model, chunking, metadata, and evaluation against real queries.",
+    "tags": [
+      "ai",
+      "embeddings",
+      "search"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q103",
+    "category": "Beyond tech",
+    "question": "What is the difference between correlation and causation?",
+    "answer": "Correlation means two variables change together; it does not by itself establish that one causes the other. A third variable, reverse direction, or coincidence can explain the association. Strong causal claims need an appropriate design, such as a controlled experiment or a justified causal analysis.",
+    "tags": [
+      "science",
+      "reasoning",
+      "statistics"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q104",
+    "category": "Beyond tech",
+    "question": "How does Bayes’ rule help update a belief when new evidence arrives?",
+    "answer": "Bayes’ rule combines a prior probability with how likely the evidence is under competing explanations to produce a posterior probability. It emphasizes that evidence should be interpreted in context: a positive test result, for example, can still imply a modest probability when the underlying condition is rare and false positives are possible.",
+    "tags": [
+      "mathematics",
+      "probability",
+      "reasoning"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q105",
+    "category": "Beyond tech",
+    "question": "What is a Fermi estimate, and how can it help when an exact answer is unavailable?",
+    "answer": "A Fermi estimate breaks a hard-to-measure quantity into simpler assumptions that can be approximated and multiplied. State the assumptions, use reasonable ranges, and check the order of magnitude. The goal is a transparent estimate and a way to identify which assumptions matter most, not false precision.",
+    "tags": [
+      "estimation",
+      "reasoning",
+      "problem-solving"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q106",
+    "category": "Databases & storage",
+    "question": "Why can snapshot isolation still allow write skew, and what can prevent it?",
+    "answer": "Snapshot isolation gives each transaction a consistent snapshot and detects conflicts on rows both transactions write, but two transactions can read overlapping data and update different rows in a way that jointly violates a constraint. Use a serializable isolation level, explicit locking, or a schema-level constraint that makes the invariant enforceable by the database.",
+    "tags": [
+      "databases",
+      "transactions",
+      "isolation"
+    ],
+    "difficulty": "expert"
+  }
 ]

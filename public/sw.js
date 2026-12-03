@@ -1,4 +1,4 @@
-const CACHE_NAME = "interview-practice-v1";
+const CACHE_NAME = "interview-practice-v2";
 const ASSETS = ["/", "/index.html", "/questions.json", "/manifest.webmanifest", "/pwa-icon.svg"];
 
 self.addEventListener("install", (event) => {

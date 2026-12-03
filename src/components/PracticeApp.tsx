@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Eye, EyeOff, Shuffle } from "lucide-react";
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Eye, EyeOff, Search, Shuffle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useLocalStorageState } from "@/hooks/useLocalStorageState";
+import { filterQuestions } from "@/lib/question-filters";
 import type { Difficulty, InterviewQuestion } from "@/types/question";
 
-const allDifficulties = ["all", "easy", "medium", "hard"] as const;
+const allDifficulties = ["all", "easy", "medium", "hard", "expert"] as const;
 type DifficultyFilter = (typeof allDifficulties)[number];
 
 type ProgressState = {
@@ -38,8 +40,10 @@ export function PracticeApp() {
     lastSessionIndex: 0,
     viewedIds: [],
   });
-  const [tagFilter, setTagFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [topicFilter, setTopicFilter] = useState("all");
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [randomMode, setRandomMode] = useState(false);
   const [order, setOrder] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(progress.lastSessionIndex);
@@ -70,16 +74,35 @@ export function PracticeApp() {
     };
   }, []);
 
-  const tags = useMemo(() => Array.from(new Set(questions.flatMap((question) => question.tags))).sort(), [questions]);
+  const categories = useMemo(
+    () => Array.from(new Set(questions.map((question) => question.category))).sort(),
+    [questions],
+  );
 
-  const filteredQuestions = useMemo(() => {
-    return questions.filter((question) => {
-      const matchesTag = tagFilter === "all" || question.tags.includes(tagFilter);
-      const matchesDifficulty = difficultyFilter === "all" || question.difficulty === difficultyFilter;
-      const matchesBookmarkRoute = !bookmarkRoute || bookmarkedIds.includes(question.id);
-      return matchesTag && matchesDifficulty && matchesBookmarkRoute;
-    });
-  }, [bookmarkedIds, bookmarkRoute, difficultyFilter, questions, tagFilter]);
+  const topics = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          questions
+            .filter((question) => categoryFilter === "all" || question.category === categoryFilter)
+            .flatMap((question) => question.tags),
+        ),
+      ).sort(),
+    [categoryFilter, questions],
+  );
+
+  const filteredQuestions = useMemo(
+    () =>
+      filterQuestions(questions, {
+        category: categoryFilter,
+        topic: topicFilter,
+        difficulty: difficultyFilter,
+        search: searchQuery,
+        bookmarksOnly: bookmarkRoute,
+        bookmarkedIds,
+      }),
+    [bookmarkRoute, bookmarkedIds, categoryFilter, difficultyFilter, questions, searchQuery, topicFilter],
+  );
 
   useEffect(() => {
     const ids = filteredQuestions.map((question) => question.id);
@@ -121,7 +144,7 @@ export function PracticeApp() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      if (target?.matches("select, input, textarea, button")) return;
+      if (target?.closest("input, select, textarea, button, [contenteditable='true']")) return;
 
       if (event.code === "Space") {
         event.preventDefault();
@@ -140,11 +163,11 @@ export function PracticeApp() {
 
   return (
     <main className="min-h-screen px-4 py-5 sm:px-6 sm:py-8">
-      <section className="mx-auto flex min-h-[calc(100vh-2.5rem)] w-full max-w-3xl flex-col justify-center gap-5 sm:min-h-[calc(100vh-4rem)]">
+      <section className="mx-auto flex min-h-[calc(100vh-2.5rem)] w-full max-w-4xl flex-col justify-center gap-5 sm:min-h-[calc(100vh-4rem)]">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-muted-foreground">Interview practice</p>
-            <h1 className="text-2xl font-bold tracking-normal text-foreground sm:text-3xl">Daily question deck</h1>
+            <p className="text-sm font-semibold text-muted-foreground">Quick Code Quiz</p>
+            <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Practice questions</h1>
           </div>
           <nav className="flex rounded-md border border-border bg-surface p-1 shadow-soft" aria-label="Practice navigation">
             <Link
@@ -162,48 +185,88 @@ export function PracticeApp() {
           </nav>
         </header>
 
-        <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+        <div className="space-y-3">
           <label className="grid gap-1 text-sm font-medium text-muted-foreground">
-            Tag
-            <select
-              value={tagFilter}
-              onChange={(event) => setTagFilter(event.target.value)}
-              className="h-11 rounded-md border border-input bg-surface px-3 text-foreground outline-none ring-offset-background transition focus:ring-2 focus:ring-ring focus:ring-offset-2"
-            >
-              <option value="all">All tags</option>
-              {tags.map((tag) => (
-                <option key={tag} value={tag}>
-                  {tag}
-                </option>
-              ))}
-            </select>
+            Search
+            <span className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" aria-hidden="true" />
+              <Input
+                type="search"
+                aria-label="Search questions"
+                placeholder="Search questions, answers, or topics"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                className="pl-9"
+              />
+            </span>
           </label>
 
-          <label className="grid gap-1 text-sm font-medium text-muted-foreground">
-            Difficulty
-            <select
-              value={difficultyFilter}
-              onChange={(event) => setDifficultyFilter(event.target.value as Difficulty | "all")}
-              className="h-11 rounded-md border border-input bg-surface px-3 text-foreground outline-none ring-offset-background transition focus:ring-2 focus:ring-ring focus:ring-offset-2"
-            >
-              {allDifficulties.map((difficulty) => (
-                <option key={difficulty} value={difficulty}>
-                  {difficulty === "all" ? "All levels" : difficulty}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto]">
+            <label className="grid gap-1 text-sm font-medium text-muted-foreground">
+              Category
+              <select
+                value={categoryFilter}
+                onChange={(event) => {
+                  setCategoryFilter(event.target.value);
+                  setTopicFilter("all");
+                }}
+                className="h-11 w-full rounded-md border border-input bg-surface px-3 text-foreground outline-none ring-offset-background transition focus:ring-2 focus:ring-ring focus:ring-offset-2"
+              >
+                <option value="all">All categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          <Button
-            type="button"
-            variant={randomMode ? "practice" : "quiet"}
-            className="mt-auto h-11"
-            onClick={() => setRandomMode((enabled) => !enabled)}
-            aria-pressed={randomMode}
-          >
-            <Shuffle />
-            {randomMode ? "Random" : "Sequential"}
-          </Button>
+            <label className="grid gap-1 text-sm font-medium text-muted-foreground">
+              Topic
+              <select
+                value={topicFilter}
+                onChange={(event) => setTopicFilter(event.target.value)}
+                className="h-11 w-full rounded-md border border-input bg-surface px-3 text-foreground outline-none ring-offset-background transition focus:ring-2 focus:ring-ring focus:ring-offset-2"
+              >
+                <option value="all">All topics</option>
+                {topics.map((topic) => (
+                  <option key={topic} value={topic}>
+                    {topic}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="grid gap-1 text-sm font-medium text-muted-foreground">
+              Difficulty
+              <select
+                value={difficultyFilter}
+                onChange={(event) => setDifficultyFilter(event.target.value as Difficulty | "all")}
+                className="h-11 w-full rounded-md border border-input bg-surface px-3 text-foreground outline-none ring-offset-background transition focus:ring-2 focus:ring-ring focus:ring-offset-2"
+              >
+                {allDifficulties.map((difficulty) => (
+                  <option key={difficulty} value={difficulty}>
+                    {difficulty === "all" ? "All levels" : difficulty}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <Button
+              type="button"
+              variant={randomMode ? "practice" : "quiet"}
+              className="mt-auto h-11"
+              onClick={() => setRandomMode((enabled) => !enabled)}
+              aria-pressed={randomMode}
+            >
+              <Shuffle />
+              {randomMode ? "Random" : "Sequential"}
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+            {filteredQuestions.length} {filteredQuestions.length === 1 ? "question" : "questions"}
+            {bookmarkRoute ? " bookmarked" : " in this deck"}
+          </p>
         </div>
 
         <article className="relative overflow-hidden rounded-lg border border-border bg-card shadow-card">
@@ -223,7 +286,10 @@ export function PracticeApp() {
               <div key={currentQuestion.id} className="animate-fade-slide space-y-6 motion-reduce:animate-none">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-2">
-                    <span className="rounded-sm bg-secondary px-2.5 py-1 text-xs font-semibold uppercase tracking-normal text-secondary-foreground">
+                    <span className="rounded-sm bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                      {currentQuestion.category}
+                    </span>
+                    <span className="rounded-sm bg-secondary px-2.5 py-1 text-xs font-semibold uppercase text-secondary-foreground">
                       {currentQuestion.difficulty}
                     </span>
                     {currentQuestion.tags.map((tag) => (
@@ -232,14 +298,16 @@ export function PracticeApp() {
                       </span>
                     ))}
                   </div>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     onClick={toggleBookmark}
-                    className="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                     aria-label={isBookmarked ? "Remove bookmark" : "Bookmark question"}
+                    title={isBookmarked ? "Remove bookmark" : "Bookmark question"}
                   >
-                    {isBookmarked ? <BookmarkCheck className="size-5 text-accent" /> : <Bookmark className="size-5" />}
-                  </button>
+                    {isBookmarked ? <BookmarkCheck className="size-5 text-accent-foreground" /> : <Bookmark className="size-5" />}
+                  </Button>
                 </div>
 
                 <div className="space-y-5">
@@ -275,8 +343,10 @@ export function PracticeApp() {
               </div>
             ) : (
               <div className="space-y-4 py-12 text-center">
-                <h2 className="text-2xl font-bold text-card-foreground">No questions found</h2>
-                <p className="text-muted-foreground">Adjust filters or add questions in the JSON file.</p>
+                <h2 className="text-2xl font-bold text-card-foreground">
+                  {bookmarkRoute ? "No bookmarked questions found" : "No questions found"}
+                </h2>
+                <p className="text-muted-foreground">Try changing your filters.</p>
               </div>
             )}
           </div>
