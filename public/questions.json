@@ -1299,5 +1299,22 @@
       "isolation"
     ],
     "difficulty": "expert"
-  }
+  },
+  
+{
+  "id": "q107",
+  "category": "Backend & APIs",
+  "question": "In a distributed system, how does the Transactional Outbox Pattern ensure reliable event publishing when a database update and message broker operation cannot be committed atomically? What challenges must be considered when implementing it?",
+  "answer": "The Transactional Outbox Pattern solves the dual-write problem by storing the business data change and an event record in the same database transaction. Instead of publishing the event directly to a message broker during the business transaction, the application writes it to an outbox table. A separate background worker or change data capture (CDC) process reads unpublished records and delivers them to the broker. Once delivery is confirmed, the event is marked as published or otherwise tracked. This ensures that a committed business transaction always has a corresponding event available for publishing, while a rolled-back transaction produces neither change. However, publishing is typically at-least-once, so consumers must be idempotent to handle duplicate events. Implementations must also consider ordering guarantees, retry policies, poison messages, concurrent workers, event cleanup, and monitoring. The pattern improves reliability but does not provide exactly-once delivery across the database and message broker.",
+  "tags": [
+    "backend",
+    "distributed-systems",
+    "messaging",
+    "transactional-outbox",
+    "event-driven-architecture",
+    "reliability",
+    "microservices"
+  ],
+  "difficulty": "expert"
+}
 ]
