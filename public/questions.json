@@ -1332,5 +1332,21 @@
     "reliability"
   ],
   "difficulty": "expert"
+},
+{
+  "id": "q109",
+  "category": "Databases & storage",
+  "question": "How does Optimistic Concurrency Control prevent lost updates when multiple requests modify the same database record concurrently? Explain how version columns or timestamps are used, what happens when a conflict is detected, and how you would handle retries in a high-concurrency application.",
+  "answer": "Optimistic Concurrency Control assumes that conflicts are relatively rare and allows transactions to proceed without locking records for the entire duration of an operation. A common implementation adds a version column to each record. When reading a record, the application retrieves its current version. When updating it, the application includes the expected version in the WHERE condition and increments the version if the update succeeds. For example: UPDATE accounts SET balance = ?, version = version + 1 WHERE id = ? AND version = ?. If another transaction has already modified the record, the version no longer matches and the update affects zero rows, indicating a concurrency conflict. The application can then reload the latest state, re-evaluate the business operation, and retry when appropriate. Retries should be bounded and use backoff with jitter to avoid retry storms. Not every operation is safe to retry automatically, especially when it involves external side effects. Optimistic concurrency is suitable when conflicts are relatively infrequent, but under heavy contention it can cause repeated failures and wasted work. In such cases, pessimistic locking, atomic database operations, or redesigning the data ownership model may be more appropriate.",
+  "tags": [
+    "database",
+    "concurrency",
+    "optimistic-locking",
+    "transactions",
+    "lost-updates",
+    "backend",
+    "reliability"
+  ],
+  "difficulty": "expert"
 }
 ]
