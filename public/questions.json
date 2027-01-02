@@ -1316,5 +1316,21 @@
     "microservices"
   ],
   "difficulty": "expert"
+},
+{
+  "id": "q108",
+  "category": "Backend & APIs",
+  "question": "In a microservices architecture, how does the Saga Pattern manage distributed transactions across multiple services without relying on a traditional distributed database transaction? Compare choreography-based and orchestration-based sagas, and explain how you would handle failures and compensating actions.",
+  "answer": "The Saga Pattern breaks a distributed transaction into a sequence of local transactions, where each service commits its own database changes independently. If a later step fails, the system executes compensating transactions to semantically undo the effects of previously completed steps. In choreography-based sagas, services coordinate through events without a central controller. This reduces central coupling but can make workflows difficult to understand, monitor, and debug as the number of services grows. In orchestration-based sagas, a central orchestrator coordinates the steps, tracks progress, and decides which action to execute next. This makes complex workflows easier to manage but introduces additional orchestration logic and a potential central dependency. A production implementation must handle transient failures with retries and backoff, duplicate messages through idempotent operations, timeouts, concurrent updates, and failures during compensation itself. Compensating actions do not necessarily restore the exact previous database state; they perform business-level corrective operations. Sagas provide eventual consistency rather than ACID isolation across services, so the system must explicitly handle intermediate states and ensure that users and downstream services can tolerate them.",
+  "tags": [
+    "backend",
+    "microservices",
+    "distributed-systems",
+    "saga-pattern",
+    "event-driven-architecture",
+    "transactions",
+    "reliability"
+  ],
+  "difficulty": "expert"
 }
 ]
